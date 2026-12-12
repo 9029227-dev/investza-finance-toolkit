@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const {sip,swp,stp,retirement,portfolio}=require('../docs/app.js');const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7, a+' != '+b);
+near(sip({payment:100,return:0,months:12}).rows.at(-1)[2],1200);
+near(sip({payment:100,return:12,months:2}).rows.at(-1)[2],100*(1.12**(1/12))+100);
+assert.deepEqual(swp({initial:250,payment:100,return:0,inflation:0,months:4}).rows.map(r=>r[2]),[100,100,50,0]);
+assert.deepEqual(stp({initial:250,payment:100,source:0,target:0,months:4}).rows.map(r=>r[4]),[250,250,250,250]);
+near(retirement({expense:100,wait:12,months:1,inflation:10,return:0}).rows[0][2],110);
+near(portfolio({holdings:'A,100,120\nB,100,80'}).rows[0][4],.6);
+assert.throws(()=>portfolio({holdings:'A,100,120\nA,100,80'}));
+assert.throws(()=>sip({payment:-1,return:0,months:12}));
+console.log('8 browser calculation checks passed');
