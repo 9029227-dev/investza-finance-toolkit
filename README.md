@@ -2,7 +2,11 @@
 
 A small, dependency-free Python library for reproducible financial calculations. Intended for financial professionals, developers, educators and investors who want transparent formulas rather than opaque calculators.
 
-**Status:** Development prototype, version 0.2.0. Review before production use.
+**Status:** Development prototype, version 0.3.0. Review before production use.
+
+## Browser dashboard
+
+Open `docs/index.html` locally (no server or install required), or enable GitHub Pages from the main branch /docs folder. Five calculators support monthly tables and downloadable CSV reports: SIP, SWP, STP, retirement and portfolio snapshots. No client inputs are sent to the server. No live quotes or statutory tax rules are included. Browser calculation checks: `node tests/browser.test.cjs` (Node.js 22).
 
 ## Quick start
 
@@ -35,7 +39,7 @@ Rates are decimals (0.12 means 12%). Currency units may be INR or any consistent
 
 ## Roadmap
 
-Potential additions, subject to review: authorized live NAV and total-return index feeds, independently validated India-specific tax rules with dated sources, cash-flow-aware performance reports, and an interactive dashboard. These are not implemented yet.
+Potential additions, subject to review: authorized live NAV and total-return index feeds, independently validated India-specific tax rules with dated sources, cash-flow-aware performance reports, and expanded interactive dashboard features. These are not implemented yet.
 
 ## Version 0.2 examples
 
